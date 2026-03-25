@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///mnt/c/Users/theco/OneDrive/Documents/1520/app/globals.css"],"sourcesContent":["body {\n    background-color: #1a0000;\n    color: #FFD700;\n    margin: 0;\n    overflow: hidden;\n    font-family: ui-sans-serif, system-ui, sans-serif;\n}\n\n#video-container {\n    position: relative;\n    width: 100vw;\n    height: 100vh;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    overflow: hidden;\n}\n\ncanvas {\n    position: absolute;\n    transform: scaleX(-1);\n}\n\nvideo {\n    position: absolute;\n    transform: scaleX(-1);\n    visibility: hidden;\n}\n\n/* Danmu bullet comment animation */\n@keyframes danmu-scroll {\n    from { transform: translateX(105vw); }\n    to   { transform: translateX(-105%); }\n}\n\n.danmu {\n    position: absolute;\n    white-space: nowrap;\n    font-size: 1.1rem;\n    font-weight: 700;\n    pointer-events: none;\n    z-index: 30;\n    text-shadow: 1px 1px 3px rgba(0,0,0,0.9), -1px -1px 3px rgba(0,0,0,0.9);\n    animation: danmu-scroll linear forwards;\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;AAQA;;;;;;;;;;AAUA;;;;;AAKA;;;;;;AAOA;;;;;;;;;;AAKA","debugId":null}}]
+}

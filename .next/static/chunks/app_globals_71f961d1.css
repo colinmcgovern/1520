@@ -1,0 +1,52 @@
+/* [project]/app/globals.css [app-client] (css) */
+body {
+  color: gold;
+  background-color: #1a0000;
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;
+  overflow: hidden;
+}
+
+#video-container {
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  transform: scaleX(-1);
+}
+
+video {
+  visibility: hidden;
+  position: absolute;
+  transform: scaleX(-1);
+}
+
+@keyframes danmu-scroll {
+  from {
+    transform: translateX(105vw);
+  }
+
+  to {
+    transform: translateX(-105%);
+  }
+}
+
+.danmu {
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 30;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, .9), -1px -1px 3px rgba(0, 0, 0, .9);
+  font-size: 1.1rem;
+  font-weight: 700;
+  animation: linear forwards danmu-scroll;
+  position: absolute;
+}
+
+/*# sourceMappingURL=app_globals_71f961d1.css.map*/

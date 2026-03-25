@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(where node)",
+      "Bash(where npm)",
+      "Bash(where pnpm)",
+      "Bash(cmd.exe /c \"where node & where npm & where pnpm & where bun\")",
+      "Bash(cmd.exe /c \"node --version\")",
+      "Bash(cmd.exe /c \"npm --version\")"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaPipe Human Pose Overlay</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+            font-family: ui-sans-serif, system-ui, sans-serif;
+        }
+        #video-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        canvas {
+            position: absolute;
+            transform: scaleX(-1); /* Mirror effect for natural interaction */
+        }
+        video {
+            position: absolute;
+            transform: scaleX(-1);
+            visibility: hidden; /* We draw the video onto the canvas instead */
+        }
+        .controls {
+            position: absolute;
+            bottom: 2rem;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="video-container">
+        <!-- Status indicator -->
+        <div class="controls flex flex-col items-center gap-2">
+            <h1 class="text-xl font-bold mb-1">Pose Detection</h1>
+            <div class="flex items-center text-sm">
+                <span id="status-dot" class="status-dot bg-yellow-500"></span>
+                <span id="status-text">Initializing Camera...</span>
+            </div>
+            <p class="text-xs text-gray-400 mt-2">MediaPipe BlazePose Running in Browser</p>
+        </div>
+
+        <video id="input_video"></video>
+        <canvas id="output_canvas"></canvas>
+    </div>
+
+    <script>
+        const videoElement = document.getElementById('input_video');
+        const canvasElement = document.getElementById('output_canvas');
+        const canvasCtx = canvasElement.getContext('2d');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+
+        function onResults(results) {
+            // Update status on first successful detection
+            if (statusDot.classList.contains('bg-yellow-500')) {
+                statusDot.classList.remove('bg-yellow-500');
+                statusDot.classList.add('bg-green-500');
+                statusText.innerText = "Tracking Active";
+            }
+
+            // Save canvas state
+            canvasCtx.save();
+            
+            // Clear canvas
+            canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+            
+            // Draw the video frame
+            canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
+
+            // Draw pose landmarks
+            if (results.poseLandmarks) {
+                // Drawing connectors (The skeleton)
+                drawConnectors(canvasCtx, results.poseLandmarks, POSE_CONNECTIONS,
+                    {color: '#00FF00', lineWidth: 4});
+                
+                // Drawing landmark points (The joints)
+                drawLandmarks(canvasCtx, results.poseLandmarks,
+                    {color: '#FF0000', lineWidth: 2, radius: 4});
+            }
+            canvasCtx.restore();
+        }
+
+        const pose = new Pose({
+            locateFile: (file) => {
+                return `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`;
+            }
+        });
+
+        pose.setOptions({
+            modelComplexity: 1,
+            smoothLandmarks: true,
+            enableSegmentation: false,
+            smoothSegmentation: true,
+            minDetectionConfidence: 0.5,
+            minTrackingConfidence: 0.5
+        });
+
+        pose.onResults(onResults);
+
+        const camera = new Camera(videoElement, {
+            onFrame: async () => {
+                await pose.send({image: videoElement});
+            },
+            width: 1280,
+            height: 720
+        });
+
+        // Handle window resizing
+        function resizeCanvas() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            // Maintain aspect ratio logic could be added here, 
+            // but for a full-screen app we match window size
+            canvasElement.width = width;
+            canvasElement.height = height;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Start camera
+        camera.start().catch(err => {
+            statusDot.classList.remove('bg-yellow-500');
+            statusDot.classList.add('bg-red-500');
+            statusText.innerText = "Camera Access Denied";
+            console.error(err);
+        });
+    </script>
+</body>
+</html>

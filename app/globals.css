@@ -1,0 +1,45 @@
+body {
+    background-color: #1a0000;
+    color: #FFD700;
+    margin: 0;
+    overflow: hidden;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+#video-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+canvas {
+    position: absolute;
+    transform: scaleX(-1);
+}
+
+video {
+    position: absolute;
+    transform: scaleX(-1);
+    visibility: hidden;
+}
+
+/* Danmu bullet comment animation */
+@keyframes danmu-scroll {
+    from { transform: translateX(105vw); }
+    to   { transform: translateX(-105%); }
+}
+
+.danmu {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 1.1rem;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 30;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.9), -1px -1px 3px rgba(0,0,0,0.9);
+    animation: danmu-scroll linear forwards;
+}
